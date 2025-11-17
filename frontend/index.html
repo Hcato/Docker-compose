@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microservicios - Cato</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #333;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .info-value {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .data-list {
+            max-height: 300px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+        }
+
+        .data-item {
+            background: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+
+        .data-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .data-item-id {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .data-item-name {
+            color: #333;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .data-item-email {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .loading {
+            text-align: center;
+            color: #667eea;
+            font-style: italic;
+        }
+
+        .error {
+            background: #fee;
+            border-left-color: #f44;
+            color: #c33;
+        }
+
+        .success {
+            background: #efe;
+            border-left-color: #4f4;
+            color: #333;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-online {
+            background: #4caf50;
+        }
+
+        .status-offline {
+            background: #f44;
+        }
+
+        .api-status {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            background: white;
+            color: #333;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👨‍💼 Héctor Alonso Molina Jiménez</h1>
+        <p class="subtitle">Sistema de Microservicios con Docker Compose</p>
+
+        <div class="api-status">
+            <span class="status-indicator" id="statusIndicator"></span>
+            <span id="statusText">Verificando conexión...</span>
+        </div>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab('info')">ℹ️ Información</button>
+            <button class="tab-btn" onclick="switchTab('crud')">📊 Datos</button>
+        </div>
+
+        <!-- TAB INFO -->
+        <div id="info" class="tab-content active">
+            <div class="section">
+                <h2>Datos del Estudiante</h2>
+                <div class="info-box">
+                    <p><span class="info-label">Nombre Completo:</span> <span class="info-value">Héctor Alonso Molina Jiménez</span></p>
+                </div>
+                <div class="info-box">
+                    <p><span class="info-label">Endpoint:</span> <span class="info-value">/molina</span></p>
+                </div>
+                <div class="info-box">
+                    <p><span class="info-label">Base de Datos:</span> <span class="info-value">hector_db</span></p>
+                </div>
+                <div class="info-box">
+                    <p><span class="info-label">Puerto API:</span> <span class="info-value">5000</span></p>
+                </div>
+                <div class="info-box">
+                    <p><span class="info-label">Puerto Frontend:</span> <span class="info-value">80</span></p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Obtener Nombre Completo</h2>
+                <button onclick="getNombreCompleto()">🔍 Consultar /molina</button>
+                <div id="nombreResult" style="margin-top: 15px;"></div>
+            </div>
+
+            <div class="section">
+                <h2>Arquitectura</h2>
+                <div class="info-box">
+                    <p><strong>Frontend:</strong> Servicio web en HTML/JS en puerto 80</p>
+                    <p style="margin-top: 8px;"><strong>Backend:</strong> API REST Node.js/Express en puerto 5000</p>
+                    <p style="margin-top: 8px;"><strong>Database:</strong> PostgreSQL en puerto 5432</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CRUD -->
+        <div id="crud" class="tab-content">
+            <div class="section">
+                <h2>Agregar Registro</h2>
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" placeholder="Ingrese un nombre">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" placeholder="correo@ejemplo.com">
+                </div>
+                <button onclick="agregarRegistro()">➕ Agregar</button>
+                <div id="addResult" style="margin-top: 15px;"></div>
+            </div>
+
+            <div class="section">
+                <h2>Registros Almacenados</h2>
+                <button onclick="cargarRegistros()" style="margin-bottom: 15px;">🔄 Recargar Datos</button>
+                <div id="dataList" class="data-list">
+                    <p class="loading">Cargando registros...</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Eliminar Registro</h2>
+                <div class="form-group">
+                    <label for="deleteId">ID del registro:</label>
+                    <input type="number" id="deleteId" placeholder="Ingrese el ID">
+                </div>
+                <button onclick="eliminarRegistro()">🗑️ Eliminar</button>
+                <div id="deleteResult" style="margin-top: 15px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://13.217.119.30:5000';
+
+        // Verificar conexión con la API
+        async function verificarConexion() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`, {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    actualizarEstado(true);
+                } else {
+                    actualizarEstado(false);
+                }
+            } catch (error) {
+                actualizarEstado(false);
+                console.log('API no disponible:', error);
+            }
+        }
+
+        function actualizarEstado(online) {
+            const indicator = document.getElementById('statusIndicator');
+            const text = document.getElementById('statusText');
+            
+            if (online) {
+                indicator.classList.add('status-online');
+                indicator.classList.remove('status-offline');
+                text.textContent = '✅ API conectada y funcionando';
+                text.style.color = '#4caf50';
+            } else {
+                indicator.classList.add('status-offline');
+                indicator.classList.remove('status-online');
+                text.textContent = '❌ API no disponible';
+                text.style.color = '#f44';
+            }
+        }
+
+        // Obtener nombre completo
+        async function getNombreCompleto() {
+            const resultDiv = document.getElementById('nombreResult');
+            resultDiv.innerHTML = '<p class="loading">Consultando API...</p>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/molina`, {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `
+                        <div class="message success">
+                            <p><strong>Respuesta API:</strong></p>
+                            <p><span class="info-label">Nombre Completo:</span> <span class="info-value">${data.nombre_completo}</span></p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = '<div class="message error">Error al consultar API</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="message error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Cargar registros
+        async function cargarRegistros() {
+            const dataList = document.getElementById('dataList');
+            dataList.innerHTML = '<p class="loading">Cargando...</p>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/datos`, {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    const datos = await response.json();
+                    if (datos.length === 0) {
+                        dataList.innerHTML = '<p class="loading">No hay registros</p>';
+                    } else {
+                        dataList.innerHTML = datos.map(item => `
+                            <div class="data-item">
+                                <div class="data-item-id">ID: ${item.id}</div>
+                                <div class="data-item-name">${item.nombre}</div>
+                                <div class="data-item-email">${item.email}</div>
+                            </div>
+                        `).join('');
+                    }
+                } else {
+                    dataList.innerHTML = '<div class="data-item error">Error al cargar datos</div>';
+                }
+            } catch (error) {
+                dataList.innerHTML = `<div class="data-item error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Agregar registro
+        async function agregarRegistro() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const resultDiv = document.getElementById('addResult');
+            
+            if (!nombre || !email) {
+                resultDiv.innerHTML = '<div class="message error">Complete todos los campos</div>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/datos`, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ nombre, email })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `<div class="message success">✅ Registro agregado correctamente (ID: ${data.id})</div>`;
+                    document.getElementById('nombre').value = '';
+                    document.getElementById('email').value = '';
+                    cargarRegistros();
+                } else {
+                    resultDiv.innerHTML = '<div class="message error">Error al agregar registro</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="message error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Eliminar registro
+        async function eliminarRegistro() {
+            const id = document.getElementById('deleteId').value.trim();
+            const resultDiv = document.getElementById('deleteResult');
+            
+            if (!id) {
+                resultDiv.innerHTML = '<div class="message error">Ingrese un ID</div>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/datos/${id}`, {
+                    method: 'DELETE',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = '<div class="message success">✅ Registro eliminado correctamente</div>';
+                    document.getElementById('deleteId').value = '';
+                    cargarRegistros();
+                } else {
+                    resultDiv.innerHTML = '<div class="message error">Error al eliminar registro</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="message error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Cambiar pestaña
+        function switchTab(tabName) {
+            // Ocultar todas las pestañas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Desactivar todos los botones
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostrar pestaña seleccionada
+            document.getElementById(tabName).classList.add('active');
+            
+            // Activar botón seleccionado
+            event.target.classList.add('active');
+            
+            // Cargar datos si es la pestaña CRUD
+            if (tabName === 'crud') {
+                cargarRegistros();
+            }
+        }
+
+        // Inicializar
+        window.addEventListener('load', () => {
+            verificarConexion();
+            // Verificar conexión cada 5 segundos
+            setInterval(verificarConexion, 5000);
+        });
+    </script>
+</body>
+</html>

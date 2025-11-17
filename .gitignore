@@ -1,0 +1,15 @@
+node_modules/
+.env.local
+.env.*.local
+dist/
+build/
+.DS_Store
+.idea/
+*.swp
+*.swo
+*~
+.vscode/settings.json
+logs/
+*.log
+.docker/
+.git/

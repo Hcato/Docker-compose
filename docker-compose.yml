@@ -1,0 +1,108 @@
+version: '3.8'
+
+services:
+  # Contenedor de Base de Datos PostgreSQL
+  hector-postgres:
+    image: postgres:15-alpine
+    container_name: hector-postgres-db
+    environment:
+      POSTGRES_USER: hector_user
+      POSTGRES_PASSWORD: hector_password
+      POSTGRES_DB: hector_db
+    ports:
+      - "5432:5432"
+    volumes:
+      # Volumen explícito con nombre para persistencia
+      - hector_db_data:/var/lib/postgresql/data
+      # Script de inicialización (opcional)
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - hector_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hector_user -d hector_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    labels:
+      description: "Base de datos PostgreSQL de Héctor Alonso Molina Jiménez"
+
+  # Contenedor Backend API
+  hector-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hector-backend-api
+    environment:
+      DB_HOST: hector-postgres
+      DB_PORT: 5432
+      DB_NAME: hector_db
+      DB_USER: hector_user
+      DB_PASSWORD: hector_password
+      PORT: 5000
+      NODE_ENV: production
+    ports:
+      - "5000:5000"
+    volumes:
+      # Volumen de logs (opcional)
+      - hector_backend_logs:/app/logs
+    networks:
+      - hector_network
+    depends_on:
+      hector-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:5000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    labels:
+      description: "API REST Backend de Héctor Alonso Molina Jiménez"
+
+  # Contenedor Frontend
+  hector-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: hector-frontend-web
+    ports:
+      - "80:80"
+    volumes:
+      # Volumen de logs (opcional)
+      - hector_frontend_logs:/var/log/http-server
+    networks:
+      - hector_network
+    depends_on:
+      hector-backend:
+        condition: service_healthy
+    environment:
+      - API_URL=http://hector-backend:5000
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    labels:
+      description: "Frontend web de Héctor Alonso Molina Jiménez"
+
+# Definir la red interna
+networks:
+  hector_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
+
+# Definir volúmenes con nombres explícitos
+volumes:
+  hector_db_data:
+    driver: local
+  hector_backend_logs:
+    driver: local
+  hector_frontend_logs:
+    driver: local
