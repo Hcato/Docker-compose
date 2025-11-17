@@ -24,7 +24,7 @@
 11. [Troubleshooting](#troubleshooting)
 12. [Conclusiones](#conclusiones)
 13. [Repositorio GitHub](#repositorio-github)
-14. [Repositorio GitHub](#GOD-Despliegue-en-AWS-EC2)
+14. [Desplegar con AWS](#GOD-Despliegue-en-AWS-EC2)
 ---
 
 ## Objetivo General
