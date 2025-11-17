@@ -1,6 +1,6 @@
-# 🏗️ Arquitectura de Microservicios con Docker Compose
+#  Arquitectura de Microservicios con Docker Compose
 
-## 👨‍💼 Alón Hernández
+##  Héctor Alonso Molina Jiménez
 
 **Proyecto**: Sistemas Operativos - Actividad Individual  
 **Institución**: Universidad  
@@ -69,12 +69,12 @@ docker compose version
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                     DOCKER NETWORK                          │
-│                  (alon_network 172.25.0.0/16)              │
+│                  (hector_network 172.25.0.0/16)              │
 ├─────────────────────────────────────────────────────────────┤
 │                                                               │
 │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────┐  │
 │  │   FRONTEND       │  │    BACKEND       │  │ DATABASE │  │
-│  │ (alon-frontend)  │──│  (alon-backend)  │──│ (alon-   │  │
+│  │ (hector-frontend)  │──│  (hector-backend)  │──│ (hector-   │  │
 │  │                  │  │                  │  │ postgres)│  │
 │  │ Port: 80         │  │ Port: 5000       │  │ Port:    │  │
 │  │                  │  │                  │  │ 5432     │  │
@@ -128,7 +128,7 @@ DockerCompose/
 
 ## 🚀 Servicios
 
-### 1. Frontend (alon-frontend)
+### 1. Frontend (hector-frontend)
 
 **Imagen Base**: node:18-alpine  
 **Puerto**: 80  
@@ -143,7 +143,7 @@ DockerCompose/
 
 **Variables de Entorno**: Ninguna requerida
 
-### 2. Backend (alon-backend)
+### 2. Backend (hector-backend)
 
 **Imagen Base**: node:18-alpine  
 **Puerto**: 5000  
@@ -151,7 +151,7 @@ DockerCompose/
 
 **Características**:
 - API REST completa CRUD
-- Endpoint especial `/hernandez` retorna nombre completo
+- Endpoint especial `/molina` retorna nombre completo
 - Conexión a base de datos PostgreSQL
 - CORS habilitado
 - Healthcheck automático
@@ -159,27 +159,28 @@ DockerCompose/
 
 **Variables de Entorno**:
 ```
-DB_HOST=alon-postgres
+DB_HOST=hector-postgres
 DB_PORT=5432
-DB_NAME=alon_db
-DB_USER=alon_user
-DB_PASSWORD=alon_password
+DB_NAME=hector_db
+DB_USER=hector_user
+DB_PASSWORD=hector_password
 PORT=5000
 ```
 
-### 3. Base de Datos (alon-postgres)
+### 3. Base de Datos (hector-postgres)
 
 **Imagen Base**: postgres:15-alpine  
 **Puerto**: 5432  
 **Tecnología**: PostgreSQL 15  
 
 **Características**:
-- Base de datos nombre: `alon_db`
-- Usuario: `alon_user`
-- Contraseña: `alon_password`
-- Tabla `datos` con campos: id, nombre, email, created_at
-- Script de inicialización automática
-- Volumen persistente: `alon_db_data`
+ 
+ - Base de datos nombre: `hector_db`
+ - Usuario: `hector_user`
+ - Contraseña: `hector_password`
+ - Tabla `datos` con campos: id, nombre, email, created_at
+ - Script de inicialización automática
+ - Volumen persistente: `hector_db_data`
 
 ---
 
@@ -189,8 +190,8 @@ PORT=5000
 
 ```bash
 # Si tienes el repositorio en GitHub
-git clone https://github.com/alonh/DockerCompose.git
-cd DockerCompose
+git clone https://github.com/Hcato/Docker-compose.git
+cd Docker-compose
 
 # O si es local, simplemente navega a la carpeta
 cd DockerCompose
@@ -226,9 +227,9 @@ docker compose up -d && docker compose logs -f
 docker compose ps
 
 # Ver logs de un servicio específico
-docker compose logs alon-frontend
-docker compose logs alon-backend
-docker compose logs alon-postgres
+docker compose logs hector-frontend
+docker compose logs hector-backend
+docker compose logs hector-postgres
 
 # Ver logs de todos los servicios
 docker compose logs -f
@@ -259,10 +260,10 @@ docker compose ps
 
 ```bash
 # Obtener nombre completo
-curl http://localhost:5000/hernandez
+curl http://localhost:5000/molina
 
 # Resultado esperado:
-# {"nombre_completo":"Alón Hernández","apellido":"Hernández",...}
+# {"nombre_completo":"Héctor Alonso Molina Jiménez","apellido":"Molina Jiménez",...}
 ```
 
 ### Prueba 3: Health Check
@@ -272,7 +273,7 @@ curl http://localhost:5000/hernandez
 curl http://localhost:5000/health
 
 # Resultado esperado:
-# {"status":"ok","message":"API de Alón Hernández funcionando correctamente"}
+# {"status":"ok","message":"API de Cato funcionando correctamente"}
 ```
 
 ### Prueba 4: Operaciones CRUD
@@ -302,7 +303,7 @@ curl -X DELETE http://localhost:5000/datos/1
 
 1. Abre http://localhost en el navegador
 2. Ve a la pestaña "ℹ️ Información"
-3. Haz clic en "🔍 Consultar /hernandez"
+3. Haz clic en "🔍 Consultar /molina"
 4. Ve a la pestaña "📊 Datos"
 5. Agrega un nuevo registro
 6. Verifica que aparece en la lista
@@ -336,9 +337,9 @@ curl http://localhost:5000/datos
 
 | Nombre | Servicio | Ruta Interna | Tipo | Persistencia |
 |--------|----------|---|------|---|
-| `alon_db_data` | PostgreSQL | `/var/lib/postgresql/data` | Named | ✅ Persistente |
-| `alon_backend_logs` | Backend | `/app/logs` | Named | ✅ Persistente |
-| `alon_frontend_logs` | Frontend | `/var/log/http-server` | Named | ✅ Persistente |
+| `hector_db_data` | PostgreSQL | `/var/lib/postgresql/data` | Named | ✅ Persistente |
+| `hector_backend_logs` | Backend | `/app/logs` | Named | ✅ Persistente |
+| `hector_frontend_logs` | Frontend | `/var/log/http-server` | Named | ✅ Persistente |
 
 ### Gestión de Volúmenes
 
@@ -347,23 +348,23 @@ curl http://localhost:5000/datos
 docker volume ls
 
 # Inspeccionar un volumen específico
-docker volume inspect alon_db_data
+docker volume inspect hector_db_data
 
 # Limpiar volúmenes no utilizados
 docker volume prune
 
 # Eliminar un volumen específico (CUIDADO: Borra datos)
-docker volume rm alon_db_data
+docker volume rm hector_db_data
 ```
 
 ### Backup y Restauración
 
 ```bash
 # Hacer backup de la base de datos
-docker exec alon-postgres-db pg_dump -U alon_user -d alon_db > backup.sql
+docker exec hector-postgres-db pg_dump -U hector_user -d hector_db > backup.sql
 
 # Restaurar desde un backup
-cat backup.sql | docker exec -i alon-postgres-db psql -U alon_user -d alon_db
+cat backup.sql | docker exec -i hector-postgres-db psql -U hector_user -d hector_db
 ```
 
 ---
@@ -382,7 +383,7 @@ http://localhost:5000
 |--------|----------|-------------|---|
 | GET | `/` | Información de la API | 200 |
 | GET | `/health` | Verificar estado | 200 |
-| GET | `/hernandez` | Obtener nombre completo | 200 |
+| GET | `/molina` | Obtener nombre completo | 200 |
 | GET | `/datos` | Obtener todos los registros | 200 |
 | GET | `/datos/:id` | Obtener registro por ID | 200 |
 | POST | `/datos` | Crear nuevo registro | 201 |
@@ -395,15 +396,15 @@ http://localhost:5000
 #### GET /hernandez
 
 ```bash
-curl http://localhost:5000/hernandez
+curl http://localhost:5000/molina
 ```
 
 **Respuesta:**
 ```json
 {
-  "nombre_completo": "Alón Hernández",
-  "apellido": "Hernández",
-  "base_de_datos": "alon_db",
+  "nombre_completo": "Héctor Alonso Molina Jiménez",
+  "apellido": "Molina Jiménez",
+  "base_de_datos": "hector_db",
   "api_version": "1.0.0"
 }
 ```
@@ -440,8 +441,8 @@ curl http://localhost:5000/datos
 [
   {
     "id": 1,
-    "nombre": "Alón Hernández",
-    "email": "alon.hernandez@example.com",
+    "nombre": "Héctor Alonso Molina Jiménez",
+    "email": "hector.molina@example.com",
     "created_at": "2024-11-16T10:00:00.000Z"
   },
   {
@@ -459,16 +460,16 @@ curl http://localhost:5000/datos
 
 ### Red Interna
 
-- **Nombre de Red**: `alon_network`
+- **Nombre de Red**: `hector_network`
 - **Driver**: bridge
 - **Subnet**: 172.25.0.0/16
 
 ### Nombres de Contenedores en Red
 
 ```
-Frontend  → alon-frontend     (http://alon-frontend)
-Backend   → alon-backend      (http://alon-backend:5000)
-Database  → alon-postgres     (postgresql://alon-postgres:5432)
+Frontend  → hector-frontend     (http://hector-frontend)
+Backend   → hector-backend      (http://hector-backend:5000)
+Database  → hector-postgres     (postgresql://hector-postgres:5432)
 ```
 
 ### Resolución DNS
@@ -477,10 +478,10 @@ Los contenedores se comunican por nombre dentro de la red interna:
 
 ```javascript
 // Desde el Frontend (en JavaScript)
-const API_URL = 'http://alon-backend:5000';
+const API_URL = 'http://hector-backend:5000';
 
 // Desde el Backend (en Node.js)
-const DB_HOST = process.env.DB_HOST; // = 'alon-postgres'
+const DB_HOST = process.env.DB_HOST; // = 'hector-postgres'
 ```
 
 ### CORS Configuration
@@ -526,13 +527,13 @@ docker compose up -d
 docker compose ps
 
 # 2. Verificar logs
-docker compose logs alon-frontend
+docker compose logs hector-frontend
 
 # 3. Probar conexión
 curl http://localhost
 
 # 4. Verificar puerto
-docker port alon-frontend-web
+docker port hector-frontend-web
 ```
 
 ### Problema: API no responde
@@ -545,13 +546,13 @@ docker port alon-frontend-web
 docker compose ps
 
 # 2. Ver logs del backend
-docker compose logs alon-backend
+docker compose logs hector-backend
 
 # 3. Verificar conectividad de la BD
-docker compose logs alon-postgres
+docker compose logs hector-postgres
 
 # 4. Reiniciar backend
-docker compose restart alon-backend
+docker compose restart hector-backend
 ```
 
 ### Problema: Base de datos vacía
@@ -561,7 +562,7 @@ docker compose restart alon-backend
 **Solución**:
 ```bash
 # 1. Conectarse a PostgreSQL
-docker exec -it alon-postgres-db psql -U alon_user -d alon_db
+docker exec -it hector-postgres-db psql -U hector_user -d hector_db
 
 # 2. Ver tablas
 \dt
@@ -570,7 +571,7 @@ docker exec -it alon-postgres-db psql -U alon_user -d alon_db
 SELECT * FROM datos;
 
 # 4. Si está vacía, ejecutar script manualmente
-docker compose exec alon-postgres-db psql -U alon_user -d alon_db < database/init.sql
+docker compose exec hector-postgres-db psql -U hector_user -d hector_db < database/init.sql
 ```
 
 ### Problema: Puertos en uso
@@ -602,6 +603,9 @@ taskkill /PID [PID] /F
 ### Ver el estado de los servicios
 
 ```bash
+
+
+
 # Estado de todos los contenedores
 docker compose ps
 
@@ -612,7 +616,7 @@ docker stats
 docker compose logs -f
 
 # Logs de un servicio específico
-docker compose logs -f alon-backend
+docker compose logs -f hector-backend
 ```
 
 ### Healthcheck
@@ -625,7 +629,7 @@ curl http://localhost:5000/health
 curl http://localhost:80
 
 # Probar healthcheck de la BD
-docker exec alon-postgres-db pg_isready -U alon_user -d alon_db
+docker exec hector-postgres-db pg_isready -U hector_user -d hector_db
 ```
 
 ---
@@ -702,17 +706,17 @@ Esta arquitectura demuestra:
 ### Clonar Repositorio
 
 ```bash
-git clone https://github.com/alonh/DockerCompose.git
-cd DockerCompose
+git clone https://github.com/Hcato/Docker-compose.git
+cd Docker-compose
 ```
 
 ### URL del Repositorio
 
 ```
-https://github.com/alonh/DockerCompose
+https://github.com/Hcato/Docker-compose
 ```
 
-**Nota**: Asegúrate de reemplazar `alonh` con tu usuario de GitHub si es diferente.
+**Nota**: Asegúrate de reemplazar `Hcato` con tu usuario de GitHub si es diferente.
 
 ---
 
@@ -724,7 +728,7 @@ Este proyecto es parte de la actividad individual de Sistemas Operativos.
 
 ## 👤 Autor
 
-**Nombre**: Alón Hernández  
+**Nombre**: Héctor Alonso Molina Jiménez  
 **Materia**: Sistemas Operativos  
 **Semestre**: 7mo  
 **Fecha**: Noviembre 2024
