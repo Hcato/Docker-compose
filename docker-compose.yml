@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # Contenedor de Base de Datos PostgreSQL
   hector-postgres:
@@ -53,11 +51,12 @@ services:
       hector-postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:5000/health"]
+      # Use a small Node.js one-liner to check the local health endpoint (avoids wget/curl issues)
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5000/health', (r)=>{if(r.statusCode!==200) process.exit(1)})"]
       interval: 10s
       timeout: 5s
-      retries: 3
-      start_period: 15s
+      retries: 5
+      start_period: 30s
     restart: unless-stopped
     labels:
       description: "API REST Backend de Héctor Alonso Molina Jiménez"
@@ -69,7 +68,7 @@ services:
       dockerfile: Dockerfile
     container_name: hector-frontend-web
     ports:
-      - "80:80"
+      - "80:8080"
     volumes:
       # Volumen de logs (opcional)
       - hector_frontend_logs:/var/log/http-server
@@ -81,7 +80,7 @@ services:
     environment:
       - API_URL=http://hector-backend:5000
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8080', (r)=>{if(r.statusCode!==200) process.exit(1)})"]
       interval: 10s
       timeout: 5s
       retries: 3

@@ -3,8 +3,8 @@
 ##  Héctor Alonso Molina Jiménez
 
 **Proyecto**: Sistemas Operativos - Actividad Individual  
-**Institución**: Universidad  
-**Semestre**: 7mo  
+**Institución**: Universidad Politecnica de Chiapas 
+**Semestre**: 7mo C 
 **Tema**: Docker Compose - Microservicios
 
 ---
@@ -27,19 +27,19 @@
 
 ---
 
-## 🎯 Objetivo General
+## Objetivo General
 
 Diseñar e implementar una arquitectura de microservicios utilizando Docker Compose que integre:
 
-- ✅ **Frontend Web**: Interfaz HTML/JS que consume datos de una API REST
-- ✅ **Backend API**: API REST en Node.js/Express con operaciones CRUD
-- ✅ **Base de Datos**: PostgreSQL con persistencia de datos mediante volúmenes
-- ✅ **Redes Internas**: Comunicación segura entre contenedores
-- ✅ **Orquestación**: Gestión de dependencias y ciclo de vida con Docker Compose
+- **Frontend Web**: Interfaz HTML/JS que consume datos de una API REST
+- **Backend API**: API REST en Node.js/Express con operaciones CRUD
+- **Base de Datos**: PostgreSQL con persistencia de datos mediante volúmenes
+- **Redes Internas**: Comunicación segura entre contenedores
+- **Orquestación**: Gestión de dependencias y ciclo de vida con Docker Compose
 
 ---
 
-## 💻 Requisitos del Sistema
+## Requisitos del Sistema
 
 ### Software Necesario
 
@@ -62,7 +62,7 @@ docker compose version
 
 ---
 
-## 🏗️ Arquitectura
+## Arquitectura
 
 ### Diagrama General
 
@@ -106,7 +106,7 @@ Cliente Web (http://localhost)
 
 ---
 
-## 📁 Estructura de Carpetas
+## Estructura de Carpetas
 
 ```
 DockerCompose/
@@ -126,7 +126,7 @@ DockerCompose/
 
 ---
 
-## 🚀 Servicios
+## Servicios
 
 ### 1. Frontend (hector-frontend)
 
@@ -184,7 +184,7 @@ PORT=5000
 
 ---
 
-## 🚀 Instalación y Ejecución
+## Instalación y Ejecución
 
 ### Paso 1: Clonar o Descargar Repositorio
 
@@ -245,7 +245,7 @@ http://localhost
 
 ---
 
-## 🧪 Pruebas
+## Pruebas
 
 ### Prueba 1: Verificar Conectividad de Servicios
 
@@ -331,15 +331,15 @@ curl http://localhost:5000/datos
 
 ---
 
-## 💾 Persistencia de Datos
+## Persistencia de Datos
 
 ### Volúmenes Utilizados
 
 | Nombre | Servicio | Ruta Interna | Tipo | Persistencia |
 |--------|----------|---|------|---|
-| `hector_db_data` | PostgreSQL | `/var/lib/postgresql/data` | Named | ✅ Persistente |
-| `hector_backend_logs` | Backend | `/app/logs` | Named | ✅ Persistente |
-| `hector_frontend_logs` | Frontend | `/var/log/http-server` | Named | ✅ Persistente |
+| `hector_db_data` | PostgreSQL | `/var/lib/postgresql/data` | Named | Persistente |
+| `hector_backend_logs` | Backend | `/app/logs` | Named | Persistente |
+| `hector_frontend_logs` | Frontend | `/var/log/http-server` | Named | Persistente |
 
 ### Gestión de Volúmenes
 
@@ -369,7 +369,7 @@ cat backup.sql | docker exec -i hector-postgres-db psql -U hector_user -d hector
 
 ---
 
-## 🔌 Endpoints de la API
+## Endpoints de la API
 
 ### Base URL
 
@@ -393,7 +393,7 @@ http://localhost:5000
 
 ### Ejemplos de Uso
 
-#### GET /hernandez
+#### GET /molina
 
 ```bash
 curl http://localhost:5000/molina
@@ -456,7 +456,7 @@ curl http://localhost:5000/datos
 
 ---
 
-## 🔗 Comunicación entre Servicios
+## Comunicación entre Servicios
 
 ### Red Interna
 
@@ -498,7 +498,7 @@ app.use(cors({
 
 ---
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 ### Problema: Los contenedores no se inician
 
@@ -598,7 +598,7 @@ taskkill /PID [PID] /F
 
 ---
 
-## 📊 Monitoreo
+## Monitoreo
 
 ### Ver el estado de los servicios
 
@@ -634,7 +634,7 @@ docker exec hector-postgres-db pg_isready -U hector_user -d hector_db
 
 ---
 
-## 🧹 Limpiar y Detener
+## Limpiar y Detener
 
 ### Detener los Servicios
 
@@ -654,7 +654,7 @@ docker compose down -v --rmi all
 
 ---
 
-## 🎓 Conceptos Aprendidos
+## Conceptos Aprendidos
 
 ### 1. Contenedores Docker
 - Creación de Dockerfiles personalizados
@@ -688,7 +688,7 @@ docker compose down -v --rmi all
 
 ---
 
-## 📈 Conclusiones
+## Conclusiones
 
 Esta arquitectura demuestra:
 
@@ -701,7 +701,7 @@ Esta arquitectura demuestra:
 
 ---
 
-## 📦 Repositorio GitHub
+## Repositorio GitHub
 
 ### Clonar Repositorio
 
@@ -720,7 +720,7 @@ https://github.com/Hcato/Docker-compose
 
 ---
 
-## 📝 Licencia
+## Licencia
 
 Este proyecto es parte de la actividad individual de Sistemas Operativos.
 
@@ -730,12 +730,12 @@ Este proyecto es parte de la actividad individual de Sistemas Operativos.
 
 **Nombre**: Héctor Alonso Molina Jiménez  
 **Materia**: Sistemas Operativos  
-**Semestre**: 7mo  
+**Semestre**: 7mo C
 **Fecha**: Noviembre 2024
 
 ---
 
-## 🤝 Contribuciones
+## Contribuciones
 
 Para contribuir o reportar problemas, por favor:
 
@@ -743,11 +743,60 @@ Para contribuir o reportar problemas, por favor:
 2. Crea una rama (`git checkout -b feature/AmazingFeature`)
 3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
 4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
+5. Abre un Pull Request PORFAVOR
 
 ---
 
-## 📞 Soporte
+## Inicio Rápido (5 minutos)
+
+Si ya tienes Docker instalado, inicia la arquitectura completa con:
+
+```bash
+# 1. Clonar o descargar el proyecto
+git clone https://github.com/Hcato/Docker-compose.git
+cd Docker-compose
+
+# 2. Levantar servicios
+docker compose up -d
+
+# 3. Esperar 15 segundos (tiempo de arranque)
+docker compose ps
+
+# 4. Abrir en navegador
+# Frontend: http://localhost
+# Backend: http://localhost:5000
+```
+
+### Puertos de Servicios
+
+| Servicio | Puerto | URL |
+|----------|--------|-----|
+| Frontend | 80 | http://localhost |
+| Backend API | 5000 | http://localhost:5000 |
+| PostgreSQL | 5432 | (interno) |
+
+### Comandos Rápidos
+
+```bash
+# Ver logs en tiempo real
+docker compose logs -f
+
+# Ver estado de contenedores
+docker compose ps
+
+# Detener servicios
+docker compose down
+
+# Reiniciar
+docker compose restart
+
+# Ver recursos utilizados
+docker stats
+```
+
+---
+
+## Soporte
 
 Para problemas o preguntas:
 
@@ -757,6 +806,186 @@ Para problemas o preguntas:
 
 ---
 
+## GOD Despliegue en AWS EC2
+
+### Problemas y Soluciones Encontrados
+
+Durante el despliegue en AWS EC2, encontre y resolvi los siguientes problemas:
+
+#### Problema 1: Permisos de Docker (Permission Denied)
+
+**Error**: `permission denied while trying to connect to the Docker daemon socket`
+
+**Causa**: El usuario `ubuntu` no tiene permisos para acceder al socket de Docker.
+
+**Solución**:
+```bash
+# Agregar usuario al grupo docker
+sudo usermod -aG docker ubuntu
+
+# Aplicar cambios sin cerrar sesión
+newgrp docker
+
+# Verificar que funciona
+docker ps
+```
+
+#### Problema 2: Backend API con Healthcheck Fallando
+
+**Error**: `wget: can't connect to remote host: Connection refused` en healthchecks
+
+**Causa**: 
+- `localhost` puede resolver a IPv6 (`::1`) en algunos entornos, pero el servidor escucha en IPv4.
+- La imagen Alpine no tiene `wget` instalado siempre.
+
+**Solución**: Cambiar healthcheck a usar Node.js y `127.0.0.1` (IPv4 forzado):
+
+```yaml
+healthcheck:
+  test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5000/health', (r)=>{if(r.statusCode!==200) process.exit(1)})"]
+  interval: 10s
+  timeout: 5s
+  retries: 5
+  start_period: 30s
+```
+
+#### Problema 3: Frontend en Puerto 80 (Privilegiado)
+
+**Error**: `http-server` no puede escuchar en puerto 80 sin permisos de root.
+
+**Causa**: Puerto 80 es privilegiado en Linux.
+
+**Solución**: 
+1. Cambiar `http-server` a puerto 8080 (no-privilegiado) en `frontend/Dockerfile`:
+```dockerfile
+EXPOSE 8080
+CMD ["http-server", "-p", "8080", "--gzip", "-c-1"]
+```
+
+2. Mapear puerto 80 → 8080 en `docker-compose.yml`:
+```yaml
+ports:
+  - "80:8080"
+```
+
+### Pasos Completos para Desplegar en EC2
+
+#### 1) Crear instancia EC2
+- **Imagen**: Ubuntu Server 24.04 LTS (Free Tier)
+- **Tipo**: t2.micro
+- **Storage**: 30GB
+- **Security Group**: Abre puertos 22 (SSH), 80, 5000, 5432
+
+#### 2) Conectar por SSH y configurar Docker
+```bash
+ssh -i tu-key.pem ubuntu@tu-ip-ec2
+
+# Actualizar sistema
+sudo apt update && sudo apt upgrade -y
+
+# Instalar Docker
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+
+# Instalar Docker Compose
+sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+
+# Agregar usuario al grupo docker
+sudo usermod -aG docker ubuntu
+newgrp docker
+
+# Verificar
+docker --version
+docker compose version
+```
+
+#### 3) Clonar repositorio
+```bash
+cd ~
+git clone https://github.com/Hcato/Docker-compose.git
+cd Docker-compose
+```
+
+#### 4) Levantar servicios con la configuración correcta
+```bash
+# Reconstruir (asegura la última versión)
+docker compose build --no-cache
+
+# Iniciar
+docker compose up -d
+
+# Verificar estado
+docker compose ps
+
+# Ver logs
+docker compose logs -f
+```
+
+#### 5) Acceder desde navegador
+- **Frontend**: `http://tu-ip-ec2`
+- **Backend API**: `http://tu-ip-ec2:5000/molina`
+- **Health Check**: `http://tu-ip-ec2:5000/health`
+
+#### 6) Pruebas desde línea de comandos en EC2
+```bash
+# Frontend
+curl -sS http://127.0.0.1 | head -20
+
+# Backend
+curl -sS http://127.0.0.1:5000/health
+curl -sS http://127.0.0.1:5000/molina
+
+# CRUD example
+curl -X POST http://127.0.0.1:5000/datos \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Prueba EC2","email":"test@ec2.com"}'
+```
+
+### Comandos Útiles en EC2
+
+```bash
+# Ver logs en tiempo real
+docker compose logs -f hector-backend
+docker compose logs -f hector-postgres
+docker compose logs -f hector-frontend
+
+# Reinicar un servicio específico
+docker compose restart hector-backend
+
+# Ver estado de contenedores
+docker compose ps
+docker inspect hector-backend-api --format='{{json .State.Health}}'
+
+# Entrar en un contenedor
+docker exec -it hector-backend-api sh
+docker exec -it hector-postgres-db psql -U hector_user -d hector_db
+
+# Limpiar y reiniciar todo
+docker compose down
+docker compose build --no-cache
+docker compose up -d
+```
+
+### Variables de Entorno en EC2
+
+Si necesitas cambiar la configuración, edita las variables en `docker-compose.yml`:
+
+```yaml
+environment:
+  DB_HOST: hector-postgres
+  DB_PORT: 5432
+  DB_NAME: hector_db
+  DB_USER: hector_user
+  DB_PASSWORD: hector_password  # ⚠️ Cambiar en producción
+  PORT: 5000
+  NODE_ENV: production
+```
+
+**Nota de Seguridad**: En producción, usa variables de entorno reales y no las guardes en el repositorio. Usa `.env` con valores seguros.
+
+---
+
 **Última actualización**: Noviembre 16, 2024
 
-Happy Docker Compose! 🐳✨
+---

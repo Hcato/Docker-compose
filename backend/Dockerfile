@@ -1,6 +1,6 @@
 FROM node:18-alpine
 
-LABEL maintainer="Alón Hernández"
+LABEL maintainer="Cato"
 LABEL description="Backend API REST para microservicios"
 
 WORKDIR /app
